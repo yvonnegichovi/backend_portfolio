@@ -1,32 +1,30 @@
-import { useCallback, useState } from 'react';
-import About from '@/components/About';
+import { MotionConfig } from 'framer-motion';
+import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Projects from '@/components/Projects';
+import Ribbon from '@/components/Ribbon';
+import Work from '@/components/Work';
+import Stack from '@/components/Stack';
+import Pitch from '@/components/Pitch';
+import Process from '@/components/Process';
+import Experience from '@/components/Experience';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import Skills from '@/components/Skills';
-import Experience from '@/components/Experience';
-import InitialTransition from '@/components/InitialTransition';
-import { DrawGradients } from '@/components/DrawPath';
 
-
-const Index = () => {
-    const [showIntro, setShowIntro] = useState(true);
-    const handleIntroComplete = useCallback(() => setShowIntro(false), []);
-
-    return (
-        <div className='min-h-screen bg-background'>
-            {showIntro && <InitialTransition onComplete={handleIntroComplete} />}
-            <DrawGradients />
+const Index = () => (
+    <MotionConfig reducedMotion='user'>
+        <Header />
+        <main id='main' className='bg-background'>
             <Hero />
-            <About />
-            <Skills />
+            <Ribbon />
+            <Pitch />
+            <Work />
+            <Stack />
+            <Process />
             <Experience />
-            <Projects />
             <Contact />
-            <Footer />
-        </div>
-    );
-};
+        </main>
+        <Footer />
+    </MotionConfig>
+);
 
 export default Index;

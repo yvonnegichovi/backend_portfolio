@@ -48,7 +48,7 @@ const CVModal = ({ onClose }: { onClose: () => void }) => {
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-background/80 backdrop-blur-sm animate-fade-in"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-ink/80 animate-fade-in"
             onClick={onClose}
         >
             <div
@@ -59,7 +59,7 @@ const CVModal = ({ onClose }: { onClose: () => void }) => {
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-border">
-                    <h2 id="cv-modal-title" className="text-lg font-bold text-gradient">
+                    <h2 id="cv-modal-title" className="text-lg font-bold ">
                         Curriculum Vitae
                     </h2>
                     <div className="flex items-center gap-2">

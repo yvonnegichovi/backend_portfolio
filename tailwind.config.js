@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        sans: ["DM Sans", "Helvetica Neue", "sans-serif"],
+        display: ["Fraunces Variable", "Georgia", "serif"],
+        sans: ["DM Sans Variable", "Helvetica Neue", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -49,8 +49,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        "purple-glow": "hsl(var(--purple-glow))",
-        "purple-dark": "hsl(var(--purple-dark))",
+        ink: {
+          DEFAULT: "hsl(var(--ink))",
+          raised: "hsl(var(--ink-raised))",
+          line: "hsl(var(--ink-line))",
+          muted: "hsl(var(--ink-muted))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
