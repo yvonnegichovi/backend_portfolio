@@ -15,6 +15,7 @@ type Story = {
     links: { label: string; url: string }[];
     intro: string;
     problem: string[];
+    covers?: { title: string; intro: string; groups: { name: string; items: { title: string; body: string }[] }[] };
     pathTitle: string;
     path: { layer: Layer; title: string; body: string }[];
     decisions: { title: string; body: string }[];
@@ -68,6 +69,43 @@ const stories: Record<Slug, Story> = {
             "The district is run by volunteers, and the volunteers change every year. Reports lived in spreadsheets. Dues were chased by email. When an officer moved on, so did everything they knew.",
             "I serve on the district team myself, so I’m also one of the users. If something is annoying, I hear about it quickly.",
         ],
+        covers: {
+            title: "What the district runs on it",
+            intro: "Eleven jobs that used to live in different places, sharing one set of members, roles and permissions.",
+            groups: [
+                {
+                    name: "People",
+                    items: [
+                        { title: "Accounts and roles", body: "Officers change every year. Accounts are created, updated and removed in one place, and each role keeps its records for the next person." },
+                        { title: "Members", body: "Every club keeps its member list and yearly biodata up to date. Much of the rest depends on those numbers." },
+                        { title: "Support", body: "Anyone stuck can open a ticket. The replies and the full history stay with it." },
+                    ],
+                },
+                {
+                    name: "Money",
+                    items: [
+                        { title: "Dues", body: "Invoices are worked out from member numbers and sent to each club. Clubs upload a receipt, and an officer confirms it." },
+                        { title: "Requisitions", body: "Officers request funds line by line. Three people approve at district level, and each line keeps its proof of payment." },
+                        { title: "Shop", body: "The shop team adds items, tracks stock by size and colour, and follows each order from payment to collection." },
+                    ],
+                },
+                {
+                    name: "Progress",
+                    items: [
+                        { title: "Reports", body: "The district writes its own questions, sees who has reported, and passes each report up for approval." },
+                        { title: "Strategic plan", body: "A yearly plan breaks down into quarterly and monthly targets. Whatever is missed carries forward." },
+                        { title: "Analytics", body: "Membership, dues, Rotary Foundation giving, club leadership and reporting rates, plus the clubs that need a follow-up." },
+                    ],
+                },
+                {
+                    name: "Public",
+                    items: [
+                        { title: "Stories", body: "Blog posts, projects and the district leader’s messages go from draft to review to published, each step with its own role." },
+                        { title: "Website", body: "Officers, open roles and member counts are updated here once, and the public site follows." },
+                    ],
+                },
+            ],
+        },
         pathTitle: "Follow one month",
         path: [
             { layer: "Interface", title: "A director files a report", body: "The form is one the district builds itself, with no developer needed to change a question." },
@@ -75,7 +113,7 @@ const stories: Record<Slug, Story> = {
             { layer: "Data", title: "The figures add themselves up", body: "Approved reports compile into one club report. Permissions are enforced in the database too, not only in the app." },
             { layer: "Background jobs", title: "Dues go out", body: "Invoices are calculated from member numbers, turned into PDFs, emailed and followed up with reminders." },
             { layer: "Machine learning", title: "The receipt gets read", body: "A club uploads a payment receipt. OCR reads the amount and compares it with the invoice." },
-            { layer: "Interface", title: "A person makes the call", body: "If the amounts don’t match, an officer reviews it. The software helps, it doesn’t accuse." },
+            { layer: "Interface", title: "A person makes the call", body: "Matched or not, an officer confirms every receipt before the invoice counts as paid. The software helps. It doesn’t get the last word." },
             { layer: "Delivery", title: "The public site updates", body: "Officers, open roles and member counts flow to the district website through a secured API." },
         ],
         decisions: [
@@ -89,7 +127,7 @@ const stories: Record<Slug, Story> = {
             { value: "3", label: "countries: Kenya, Ethiopia and Eritrea" },
             { value: "72", label: "invoices corrected in one run" },
         ],
-        part: "This is a two-person build. My colleague started the platform, including the first version of invoicing and OCR. I led the redesign and built support tickets, recruitment, shop management, KPI planning and the reporting deadline rules.",
+        part: "This is a two-person build. My colleague started the platform, including the first version of invoicing and OCR, and leads on requisitions. I led the redesign and built role succession, strategic planning, recruitment, shop management, the reporting deadline rules and the links to the website. We share the rest.",
     },
     "district-shop": {
         image: { src: shop, alt: "The Rotaract Shop home page: Wear the project, fund the cause" },

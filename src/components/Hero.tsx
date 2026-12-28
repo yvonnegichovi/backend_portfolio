@@ -1,26 +1,14 @@
 import { ArrowRight } from "lucide-react";
+import RoleSwitcher from "@/components/RoleSwitcher";
 import SystemMap from "@/components/SystemMap";
 
 const Hero = () => (
     <section id="hero" className="pb-10 pt-28 lg:pt-32">
         <div className="shell grid items-center gap-12 lg:min-h-[calc(100vh-13rem)] lg:grid-cols-[1.1fr_1fr]">
             <div>
-                <h1 className="text-[2.75rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[clamp(3.75rem,6.6vw,10rem)]">
+                <h1 className="text-[min(2.75rem,12.5vw)] font-extrabold leading-[1.02] sm:text-6xl lg:text-[clamp(3.75rem,6.4vw,10rem)]">
                     One engineer for the{" "}
-                    <span className="relative inline-block whitespace-nowrap text-primary">
-                        whole product
-                        <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
-                            <path
-                                d="M3 10 C 70 2, 190 2, 297 8"
-                                pathLength={1}
-                                fill="none"
-                                strokeWidth={5}
-                                strokeLinecap="round"
-                                className="draw stroke-accent"
-                                style={{ "--draw-delay": "0.7s" } as React.CSSProperties}
-                            />
-                        </svg>
-                    </span>
+                    <RoleSwitcher />
                 </h1>
                 <p className="mt-8 max-w-xl text-xl 2xl:max-w-2xl 2xl:text-2xl leading-relaxed text-muted-foreground">
                     I’m Yvonne Gichovi, a full-stack software engineer in Nairobi. I take products

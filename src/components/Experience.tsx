@@ -9,7 +9,7 @@ const jobs = [
         summary: "Took the platform from concept to production and led a 12-member team across time zones. We shipped the MVP ahead of schedule, and thousands of people now use it.",
     },
     {
-        role: "District Technology & Innovation Chair (Volunteer)",
+        role: "Full Stack Engineer · District Technology & Innovation Chair",
         org: "Rotaract District 9216, Kenya, Ethiopia & Eritrea",
         dates: "Feb 2026 – Present",
         summary: "I look after the district’s technology for about 78 clubs: I built the website and the shop, and co-develop the dashboard that 600+ people use.",

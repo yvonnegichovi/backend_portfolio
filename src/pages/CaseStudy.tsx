@@ -6,6 +6,7 @@ import BreakTheShop from "@/components/BreakTheShop";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Preview from "@/components/Preview";
+import ReadTheReceipt from "@/components/ReadTheReceipt";
 import RequestPath from "@/components/RequestPath";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
@@ -68,6 +69,30 @@ const CaseStudy = () => {
                     </div>
                 </section>
 
+                {p.covers && (
+                    <section className="shell pb-20 md:pb-[110px]">
+                        <Reveal className="max-w-3xl">
+                            <h2 className="section-title">{p.covers.title}</h2>
+                            <p className="mt-5 text-xl leading-relaxed text-muted-foreground">{p.covers.intro}</p>
+                        </Reveal>
+                        <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+                            {p.covers.groups.map((g, i) => (
+                                <Reveal key={g.name} delay={i * 0.08}>
+                                    <h3 className="border-b-2 border-foreground pb-4 text-2xl font-bold text-primary">{g.name}</h3>
+                                    <dl className="divide-y divide-border">
+                                        {g.items.map((item) => (
+                                            <div key={item.title} className="py-5">
+                                                <dt className="text-lg font-semibold">{item.title}</dt>
+                                                <dd className="mt-1 leading-relaxed text-muted-foreground">{item.body}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                </Reveal>
+                            ))}
+                        </div>
+                    </section>
+                )}
+                {p.slug === "district-dashboard" && <ReadTheReceipt />}
                 {p.slug === "district-shop" && <BreakTheShop />}
                 {p.slug === "pulsecontrol" && <WhoseTasks />}
 

@@ -5,7 +5,7 @@ const links = [
 
 const Footer = () => (
     <footer className="bg-ink pb-10 text-ink-muted">
-        <div className="shell"><div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pt-8">
+        <div className="shell"><div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pr-16 pt-8 lg:pr-20">
             <p>© {new Date().getFullYear()} Yvonne Gichovi</p>
             <ul className="flex gap-6">
                 {links.map((l) => (

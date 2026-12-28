@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import BackToTop from "@/components/BackToTop";
 
 const links = [
     { id: "about", label: "About" },
@@ -11,9 +12,8 @@ const links = [
     { id: "experience", label: "Experience" },
 ];
 
-/** Floating bar: slips away while reading down, returns on the way up. */
 const Header = () => {
-    const { scrollY, scrollYProgress } = useScroll();
+    const { scrollY } = useScroll();
     const [hidden, setHidden] = useState(false);
     const [open, setOpen] = useState(false);
     const [current, setCurrent] = useState("");
@@ -46,18 +46,13 @@ const Header = () => {
             <a href="#main" className="btn btn-solid fixed left-4 top-4 z-[70] -translate-y-24 focus:translate-y-0">
                 Skip to content
             </a>
-            <motion.div
-                aria-hidden
-                className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-primary"
-                style={{ scaleX: scrollYProgress }}
-            />
             <header
                 className={`fixed inset-x-0 top-0 z-50 pt-3.5 transition-transform duration-300 focus-within:translate-y-0 motion-reduce:transition-none ${
                     hidden && !open ? "-translate-y-[120%]" : ""
                 }`}
             >
-                <div className="shell"><div className="rounded-[2rem] border border-border bg-card shadow-[0_10px_30px_-18px_hsl(var(--ink)/0.5)]">
-                    <div className="flex h-16 items-center justify-between gap-4 pl-6 pr-2">
+                <div className="shell"><div className="mx-auto max-w-lg rounded-[2rem] border lg:w-fit lg:max-w-none border-border bg-card shadow-[0_10px_30px_-18px_hsl(var(--ink)/0.5)]">
+                    <div className="flex h-16 items-center justify-between gap-4 pl-6 pr-2 lg:gap-8">
                         <Link to="/" className="whitespace-nowrap py-2 font-display text-xl font-bold tracking-tight">
                             Yvonne Gichovi
                         </Link>
@@ -111,6 +106,7 @@ const Header = () => {
                     )}
                 </div></div>
             </header>
+            <BackToTop />
         </>
     );
 };
