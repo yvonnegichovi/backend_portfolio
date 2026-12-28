@@ -149,7 +149,11 @@ const stories: Record<Slug, Story> = {
         role: "Creator",
         when: "2026",
         stack: "Django REST Framework, React, Vite, PostgreSQL, Zustand, GitHub Actions",
-        links: [{ label: "Read the code", url: "https://github.com/yvonnegichovi/boilerplate" }],
+        links: [
+            { label: "Open PulseControl", url: "https://pulsecontrol.yvonnegichovi.com" },
+            { label: "Browse the API", url: "https://pulsecontrol-api.yvonnegichovi.com/api/docs/" },
+            { label: "Read the code", url: "https://github.com/yvonnegichovi/boilerplate" },
+        ],
         intro: "An open-source starting point for products that serve many organisations: sign-in, teams, invitations, permissions and tasks, already working together.",
         problem: [
             "The first weeks of a project go to the same things: sign-in, permissions, pipelines. When they’re rushed, they become the parts nobody wants to touch a year later.",

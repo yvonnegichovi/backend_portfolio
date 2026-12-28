@@ -40,8 +40,8 @@ const CaseStudy = () => {
                             <h1 className="mt-3 max-w-[16ch] text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[clamp(3.5rem,5.2vw,7.5rem)]">{p.headline}</h1>
                             <p className="mt-7 max-w-3xl text-xl leading-relaxed text-muted-foreground 2xl:text-2xl 2xl:leading-relaxed">{p.intro}</p>
                             <div className="mt-8 flex flex-wrap gap-3">
-                                {p.links.map((l) => (
-                                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+                                {p.links.map((l, i) => (
+                                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className={`btn ${i ? "btn-line" : "btn-solid"}`}>
                                         {l.label} <ArrowUpRight className="h-5 w-5" aria-hidden />
                                     </a>
                                 ))}

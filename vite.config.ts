@@ -4,14 +4,17 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 import { pages } from './src/data/pages'
 
+const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'yvonnegichovi.com'}/`
+
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-/** The host serves plain files, so each project page gets its own HTML file, title and description. */
 const projectPages = (): Plugin => ({
   name: 'project-pages',
   apply: 'build',
+  transformIndexHtml: (html) => html.replace(/(<meta property="og:url" content=")[^"]*/, (_, tag) => tag + siteUrl),
   closeBundle() {
     const html = readFileSync('dist/index.html', 'utf8')
+    writeFileSync('dist/404.html', html)
     for (const page of pages) {
       const title = escapeHtml(`${page.name} | Yvonne Gichovi`)
       const hook = escapeHtml(page.hook)
